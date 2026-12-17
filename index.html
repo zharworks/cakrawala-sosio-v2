@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Cakrawala Sosio — Platform Multi-Dashboard Profil, Infografis Statistik Sosial Budaya Indonesia (2003–2018), Laporan Unduhan, dan Layanan Kontak & Bantuan untuk Pengguna dan Guest." />
+  <title>Cakrawala Sosio | Multi-Dashboard Sosial Budaya Indonesia (2003–2018)</title>
+
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preload" as="image" href="motif-megamendung-tile.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js untuk Visualisasi Statistik Interaktif (dengan fallback SVG otomatis jika offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Layer Background Global Batik Megamendung (stabil di desktop & mobile) -->
+  <div class="batik-page-bg" aria-hidden="true"></div>
+
+  <a href="#workspaceMain" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- ================= HEADER GLOBAL MULTI-DASHBOARD ================= -->
+  <header class="topbar" id="top">
+    <div class="megamendung-ribbon" aria-hidden="true"></div>
+
+    <div class="topbar-inner">
+      <a href="#beranda" class="brand" data-nav-dashboard="beranda" aria-label="Cakrawala Sosio — Kembali ke Beranda">
+        <span class="brand-logo-wrap">
+          <img src="logo.png" alt="Logo Cakrawala Sosio" class="brand-logo" />
+        </span>
+        <span class="brand-text">
+          <strong>Cakrawala Sosio</strong>
+          <small id="activeModuleSubtitle">Dashboard Beranda</small>
+        </span>
+      </a>
+
+      <!-- Navigasi 5 Dashboard Utama -->
+      <nav class="top-nav" aria-label="Menu Dashboard Utama">
+        <button type="button" class="top-nav-btn active" data-nav-dashboard="beranda" aria-current="page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="top-nav-btn" data-nav-dashboard="profil">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/></svg>
+          <span>Profil Platform</span>
+        </button>
+        <button type="button" class="top-nav-btn" data-nav-dashboard="statistik">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16l4-5 4 3 5-7"/></svg>
+          <span>Infografis &amp; Statistik</span>
+        </button>
+        <button type="button" class="top-nav-btn" data-nav-dashboard="laporan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Laporan &amp; Unduhan</span>
+        </button>
+        <button type="button" class="top-nav-btn" data-nav-dashboard="kontak">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Kontak &amp; Bantuan</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Cari indikator, menu, atau FAQ" title="Cari Cepat ( / )">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <button type="button" class="guest-chip" id="guestStatusBtn" title="Akses Guest aktif — Kirim pertanyaan atau masukan tanpa login">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Guest</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah Tema ( T )">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Navigasi Mobile / Tablet -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" hidden>
+      <div class="mobile-drawer-inner">
+        <div class="drawer-section">
+          <p class="drawer-label">Pilih Dashboard</p>
+          <div class="drawer-grid">
+            <button type="button" class="drawer-dash-btn active" data-nav-dashboard="beranda">Beranda</button>
+            <button type="button" class="drawer-dash-btn" data-nav-dashboard="profil">Profil Platform</button>
+            <button type="button" class="drawer-dash-btn" data-nav-dashboard="statistik">Infografis &amp; Statistik</button>
+            <button type="button" class="drawer-dash-btn" data-nav-dashboard="laporan">Laporan &amp; Unduhan</button>
+            <button type="button" class="drawer-dash-btn" data-nav-dashboard="kontak">Kontak &amp; Bantuan</button>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <p class="drawer-label" id="mobileSubmenuTitle">Menu Beranda</p>
+          <div class="drawer-sub-list" id="mobileSubmenuList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strip Sub-Menu Dashboard (HP: geser horizontal, Non-HP >=640px: nyatu di header) -->
+    <nav class="mobile-subbar" aria-label="Sub-menu dashboard aktif">
+      <div class="mobile-subbar-scroll" id="mobileSubbarScroll"></div>
+    </nav>
+  </header>
+
+  <!-- ================= KOP KHUSUS CETAK / PDF ================= -->
+  <div class="print-header" aria-hidden="true">
+    <div class="print-header-brand">
+      <img src="logo.png" alt="Logo Cakrawala Sosio" />
+      <div>
+        <h1>Cakrawala Sosio — Laporan Statistik Sosial Budaya</h1>
+        <p>Indikator Penduduk Usia 10 Tahun ke Atas (2003–2018) &bull; Sumber: Badan Pusat Statistik (BPS RI)</p>
+      </div>
+    </div>
+    <p class="print-meta" id="printTimestamp"></p>
+  </div>
+
+  <!-- ================= APP SHELL: SIDEBAR DINAMIS + WORKSPACE ================= -->
+  <div class="app-shell">
+    <!-- Sidebar Unik per Dashboard (konten berganti otomatis oleh script.js) -->
+    <aside class="context-sidebar" id="contextSidebar" aria-label="Navigasi spesifik dashboard">
+      <div class="sidebar-card">
+        <div class="sidebar-head">
+          <span class="sidebar-badge" id="sidebarBadge">Beranda</span>
+          <h2 id="sidebarTitle">Menu Beranda</h2>
+          <p id="sidebarDesc">Ringkasan eksekutif dan pintasan cepat seluruh modul.</p>
+        </div>
+
+        <nav class="sidebar-menu" id="sidebarMenu" aria-label="Sub-menu dashboard">
+          <!-- Diisi dinamis sesuai dashboard aktif -->
+        </nav>
+
+        <div class="sidebar-widget" id="sidebarWidget">
+          <!-- Diisi dinamis sesuai dashboard aktif -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <main class="workspace-main" id="workspaceMain" tabindex="-1">
+      <!-- Breadcrumb & Baris Status Kontekstual -->
+      <div class="workspace-topbar">
+        <div class="breadcrumb" id="breadcrumbNav" aria-label="Lokasi halaman">
+          <span>Cakrawala Sosio</span>
+          <span class="bc-sep">/</span>
+          <span id="bcDashboard">Beranda</span>
+          <span class="bc-sep">/</span>
+          <strong id="bcSection">Ringkasan Eksekutif</strong>
+        </div>
+        <div class="workspace-meta">
+          <span class="pill-soft" id="datasetBadge">Data BPS: 2003–2018</span>
+          <a href="https://www.bps.go.id/id/query-builder" target="_blank" rel="noopener noreferrer" class="link-bps">
+            Sumber BPS RI &nearr;
+          </a>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- DASHBOARD 1: BERANDA                                              -->
+      <!-- ================================================================ -->
+      <section class="dashboard-view active" id="view-beranda" data-dashboard="beranda">
+        <!-- Sub-view 1.1: Ringkasan Eksekutif -->
+        <div class="subview active" data-subview="ringkasan">
+          <div class="hero-banner batik-megamendung-bg">
+            <div class="hero-banner-glow" aria-hidden="true"></div>
+            <div class="hero-banner-content">
+              <div class="hero-text">
+                <span class="eyebrow-pill">
+                  <span class="pill-dot"></span>
+                  Platform Profil &amp; Infografis &bull; Versi 2.0
+                </span>
+                <h1>Memotret Dinamika <span class="text-gradient">Sosial Budaya</span> Indonesia</h1>
+                <p class="hero-desc">
+                  Selamat datang di <strong>Cakrawala Sosio</strong>. Jelajahi pergeseran kebiasaan media dan olahraga penduduk usia 10+ tahun (2003–2018) dari Badan Pusat Statistik dalam antarmuka multi-dashboard yang terstruktur.
+                </p>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" data-jump="statistik/eksplorasi">
+                    Buka Dashboard Statistik
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-jump="laporan/unduhan">
+                    Unduh Laporan &amp; Data
+                  </button>
+                  <button type="button" class="btn btn-outline-light" data-jump="kontak/kirim">
+                    Kirim Masukan (Guest)
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-snapshot megamendung-corner-soft">
+                <div class="snapshot-head">
+                  <span>Sorotan Utama 2018</span>
+                  <span class="badge-soft">4 Indikator</span>
+                </div>
+                <div class="snapshot-number">93%</div>
+                <p class="snapshot-copy">Penduduk usia 10+ tahun menonton televisi pada 2018 — capaian tertinggi sepanjang 2003–2018.</p>
+                <div class="snapshot-mini">
+                  <div>
+                    <small>Turun Terdalam</small>
+                    <strong class="text-danger">-37 poin</strong>
+                    <span>Radio (2003&rarr;2018)</span>
+                  </div>
+                  <div>
+                    <small>Tren Positif</small>
+                    <strong class="text-amber">+6 poin</strong>
+                    <span>Olahraga (2003&rarr;2018)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Ringkas + Sparklines -->
+          <div class="section-block">
+            <div class="block-head">
+              <div>
+                <span class="eyebrow">Ikhtisar 2018</span>
+                <h2>Indikator Utama &amp; Tren 2003–2018</h2>
+              </div>
+              <button type="button" class="text-action" data-jump="beranda/kpi">Lihat detail KPI &rarr;</button>
+            </div>
+            <div class="kpi-grid" id="homeKpiGrid"></div>
+          </div>
+
+          <!-- Pratinjau Perbandingan Cepat & Sorotan -->
+          <div class="grid-2-uneven">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Pergeseran Awal vs Akhir (2003 &rarr; 2018)</h3>
+                  <p class="muted-sm">Perbandingan cepat proporsi penduduk usia 10+ tahun.</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" data-jump="statistik/komparasi">Bandingkan Tahun</button>
+              </div>
+              <div id="homeQuickCompare" class="quick-compare-list"></div>
+            </div>
+
+            <div class="card megamendung-corner-soft">
+              <div class="card-head">
+                <div>
+                  <h3>Temuan Kunci</h3>
+                  <p class="muted-sm">Sintesis perubahan sosial budaya.</p>
+                </div>
+                <span class="badge-soft">BPS RI</span>
+              </div>
+              <ul class="insight-bullet-list">
+                <li>
+                  <span class="dot cobalt"></span>
+                  <div><strong>Dominasi TV stabil tinggi:</strong> Naik dari 85% (2003) menjadi 93% (2018) dengan rata-rata 89,5%.</div>
+                </li>
+                <li>
+                  <span class="dot crimson"></span>
+                  <div><strong>Radio merosot tajam:</strong> Turun 37 poin (dari 50% ke 13%), menyentuh titik terendah 8% pada 2015.</div>
+                </li>
+                <li>
+                  <span class="dot copper"></span>
+                  <div><strong>Media cetak menyusut:</strong> Turun 9 poin dari 24% menjadi 15%, sempat menyentuh 13% pada 2015.</div>
+                </li>
+                <li>
+                  <span class="dot amber"></span>
+                  <div><strong>Olahraga terus pulih:</strong> Sempat turun ke 22% (2009), lalu menanjak konsisten ke 31% pada 2018.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Peta Akses Cepat Modul -->
+          <div class="section-block">
+            <div class="block-head">
+              <div>
+                <span class="eyebrow">Navigasi Modul</span>
+                <h2>Jelajahi Empat Dashboard Lainnya</h2>
+              </div>
+            </div>
+            <div class="module-shortcut-grid" id="homeShortcutsGrid"></div>
+          </div>
+        </div>
+
+        <!-- Sub-view 1.2: KPI Indikator 2018 Detail -->
+        <div class="subview" data-subview="kpi">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Statistik Deskriptif</span>
+              <h1>KPI Detail Empat Indikator (2003–2018)</h1>
+              <p>Ringkasan lengkap nilai awal, nilai akhir, rata-rata, median, titik ekstrem, dan arah pergerakan tiap indikator.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-jump="statistik/penjelasan">Buka Penjelasan Infografis &rarr;</button>
+          </div>
+          <div class="kpi-detail-grid" id="homeKpiDetailGrid"></div>
+        </div>
+
+        <!-- Sub-view 1.3: Sorotan Perubahan -->
+        <div class="subview" data-subview="sorotan">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Analisis Cepat</span>
+              <h1>Sorotan Perubahan Sosial Budaya</h1>
+              <p>Rangkuman pergeseran paling menonjol antara survei awal (2003), titik balik (2015), dan survei akhir (2018).</p>
+            </div>
+          </div>
+          <div class="highlight-cards-grid" id="homeHighlightsGrid"></div>
+        </div>
+
+        <!-- Sub-view 1.4: Kilas Periode 2003-2018 -->
+        <div class="subview" data-subview="periode">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Linimasa Survei</span>
+              <h1>Kilas Periode 2003–2018</h1>
+              <p>Klik salah satu periode tiga tahunan untuk langsung membuka rincian infografis tahun tersebut di Dashboard Statistik.</p>
+            </div>
+          </div>
+          <div class="timeline-grid" id="homeTimelineGrid"></div>
+        </div>
+
+        <!-- Sub-view 1.5: Akses Cepat Modul -->
+        <div class="subview" data-subview="akses">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Peta Platform</span>
+              <h1>Akses Cepat &amp; Struktur Menu Dashboard</h1>
+              <p>Setiap dashboard di Cakrawala Sosio memiliki menu dan sub-menu khusus yang langsung tampil di header (tablet/desktop) maupun strip geser (HP).</p>
+            </div>
+          </div>
+          <div class="directory-grid" id="homeDirectoryGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- DASHBOARD 2: PROFIL PLATFORM                                      -->
+      <!-- ================================================================ -->
+      <section class="dashboard-view" id="view-profil" data-dashboard="profil">
+        <div class="subview active" data-subview="tentang">
+          <div class="profile-hero card megamendung-corner-card">
+            <div class="profile-logo-showcase">
+              <img src="logo.png" alt="Logo Lengkap Cakrawala Sosio" />
+            </div>
+            <div class="profile-hero-text">
+              <span class="eyebrow">Profil Platform</span>
+              <h1>Cakrawala Sosio</h1>
+              <p class="lead-text">
+                <strong>Cakrawala Sosio</strong> adalah platform profil data dan infografis interaktif yang memotret dinamika kebiasaan media serta gaya hidup masyarakat Indonesia berdasarkan statistik resmi <strong>Badan Pusat Statistik (BPS)</strong>.
+              </p>
+              <div class="pill-group">
+                <span class="badge-soft">4 Indikator Utama</span>
+                <span class="badge-soft">6 Periode Survei (2003–2018)</span>
+                <span class="badge-soft">5 Dashboard Terpisah</span>
+                <span class="badge-soft">Akses Publik &amp; Guest</span>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" data-jump="profil/metodologi">Metodologi Data</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-jump="profil/penyusun">Identitas Penyusun</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-strip-4">
+            <div class="mini-stat-card card">
+              <small>Cakupan Responden</small>
+              <strong>10+ Thn</strong>
+              <span>Penduduk Indonesia</span>
+            </div>
+            <div class="mini-stat-card card">
+              <small>Rentang Waktu</small>
+              <strong>15 Thn</strong>
+              <span>Periode 2003–2018</span>
+            </div>
+            <div class="mini-stat-card card">
+              <small>Total Observasi</small>
+              <strong>24 Data</strong>
+              <span>4 indikator &times; 6 periode</span>
+            </div>
+            <div class="mini-stat-card card">
+              <small>Arsitektur Web</small>
+              <strong>v2.0</strong>
+              <span>Multi-Dashboard Responsif</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Latar Belakang Pengembangan</h3>
+              <p class="body-p">
+                Transformasi media massa dan gaya hidup di Indonesia berlangsung sangat cepat dalam dua dekade awal abad ke-21. Data statistik mentah sering kali sulit dipahami masyarakat umum jika hanya disajikan dalam deretan tabel angka.
+              </p>
+              <p class="body-p">
+                Cakrawala Sosio hadir untuk menjembatani kesenjangan tersebut dengan menghadirkan dashboard visual yang rapi, penjelasan infografis yang kontekstual, fasilitas unduhan data multi-format, serta ruang masukan terbuka bagi pengunjung termasuk mode <strong>Guest (Tamu)</strong>.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Untuk Siapa Platform Ini?</h3>
+              <ul class="check-list">
+                <li><strong>Pelajar &amp; Mahasiswa:</strong> Bahan referensi riset sosial budaya, literasi data, dan tugas akademik.</li>
+                <li><strong>Peneliti &amp; Jurnalis:</strong> Ekspor cepat dataset CSV/JSON dan rujukan tautan resmi BPS Query Builder.</li>
+                <li><strong>Masyarakat Umum &amp; Guest:</strong> Eksplorasi santai tanpa registrasi serta bebas menyampaikan pertanyaan dan saran.</li>
+                <li><strong>Pendidik:</strong> Media ajar visual untuk membandingkan tren perubahan budaya dan membedakan poin persentase vs persen relatif.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="visi">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Arah &amp; Komitmen</span>
+              <h1>Visi, Misi &amp; Nilai Inti</h1>
+              <p>Fondasi pengembangan Cakrawala Sosio sebagai media literasi data sosial budaya Nusantara.</p>
+            </div>
+          </div>
+
+          <div class="vision-banner batik-megamendung-bg">
+            <span class="eyebrow-pill"><span class="pill-dot"></span>Visi Platform</span>
+            <h2>&ldquo;Menjadi ruang literasi dan visualisasi sosial budaya yang jernih, mudah diakses, dan berlandaskan data statistik resmi untuk masyarakat Indonesia.&rdquo;</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Empat Misi Utama</h3>
+              <ol class="numbered-list">
+                <li>Menyajikan indikator sosial budaya BPS dalam bentuk infografis dan grafik yang intuitif serta responsif di semua perangkat.</li>
+                <li>Menyediakan narasi penjelasan objektif agar pengguna memahami konteks perubahan, bukan sekadar angka persentase.</li>
+                <li>Membuka akses unduhan multi-format (CSV, JSON, TXT, cetak PDF) untuk mendukung riset dan pembelajaran.</li>
+                <li>Menghadirkan kanal komunikasi yang inklusif bagi seluruh pengunjung—termasuk tamu (<em>guest</em>)—tanpa hambatan registrasi.</li>
+              </ol>
+            </article>
+
+            <div class="values-grid">
+              <div class="value-card card">
+                <span class="value-num">01</span>
+                <h4>Akurat &amp; Terverifikasi</h4>
+                <p>Seluruh angka merujuk langsung pada dataset resmi Query Builder BPS RI tanpa manipulasi.</p>
+              </div>
+              <div class="value-card card">
+                <span class="value-num">02</span>
+                <h4>Transparan</h4>
+                <p>Metodologi perhitungan, batasan rentang tahun, dan status penyimpanan lokal dijelaskan terbuka.</p>
+              </div>
+              <div class="value-card card">
+                <span class="value-num">03</span>
+                <h4>Edukatif</h4>
+                <p>Menjelaskan konsep statistik seperti poin persentase, median, dan pergeseran relatif dengan bahasa lugas.</p>
+              </div>
+              <div class="value-card card">
+                <span class="value-num">04</span>
+                <h4>Inklusif &amp; Ramah Guest</h4>
+                <p>Dapat dijelajahi secara penuh di mode terang/gelap serta menerima masukan tanpa login.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="metodologi">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Transparansi Data</span>
+              <h1>Metodologi &amp; Alur Pengolahan</h1>
+              <p>Proses pengolahan data dari sumber resmi BPS hingga menjadi visualisasi interaktif.</p>
+            </div>
+          </div>
+
+          <div class="pipeline-grid">
+            <div class="card pipeline-step">
+              <span class="step-badge">Tahap 1</span>
+              <h3>Akuisisi Data BPS</h3>
+              <p>Mengambil seri data indikator sosial budaya penduduk usia 10+ tahun dari layanan Query Builder BPS RI untuk periode 2003, 2006, 2009, 2012, 2015, dan 2018.</p>
+            </div>
+            <div class="card pipeline-step">
+              <span class="step-badge">Tahap 2</span>
+              <h3>Validasi &amp; Normalisasi</h3>
+              <p>Memastikan konsistensi nama indikator, satuan persen (%), urutan kronologis 3 tahunan, serta kelengkapan 24 titik observasi tanpa nilai kosong.</p>
+            </div>
+            <div class="card pipeline-step">
+              <span class="step-badge">Tahap 3</span>
+              <h3>Analisis Deskriptif</h3>
+              <p>Menghitung rata-rata, median, simpangan baku populasi, rentang (min–max), perubahan absolut (poin %), dan perubahan relatif (%) secara dinamis di browser.</p>
+            </div>
+            <div class="card pipeline-step">
+              <span class="step-badge">Tahap 4</span>
+              <h3>Visualisasi &amp; Narasi</h3>
+              <p>Menyajikan grafik interaktif, infografis tahunan, komparator periode, serta penjelasan kontekstual dan opsi ekspor terbuka.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Catatan Definisi &amp; Rumus</h3>
+              <dl class="formula-list">
+                <div>
+                  <dt>Perubahan Absolut (Poin Persentase)</dt>
+                  <dd><code>Nilai Akhir &minus; Nilai Awal</code>. Contoh Radio 2003&rarr;2018: <code>13 &minus; 50 = -37 poin</code>.</dd>
+                </div>
+                <div>
+                  <dt>Perubahan Relatif (%)</dt>
+                  <dd><code>((Nilai Akhir &minus; Nilai Awal) / Nilai Awal) &times; 100%</code>. Contoh Radio: <code>-74,0%</code> dari proporsi awal.</dd>
+                </div>
+                <div>
+                  <dt>Rata-rata Aritmatika</dt>
+                  <dd>Jumlah seluruh nilai dibagi 6 periode pengamatan (2003, 2006, 2009, 2012, 2015, 2018).</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card">
+              <h3>Batasan &amp; Ruang Lingkup Data</h3>
+              <ul class="check-list">
+                <li>Seri data dalam platform ini mencakup <strong>2003–2018</strong> dengan interval tiga tahunan.</li>
+                <li>Belum memuat periode setelah 2018 (seperti era lonjakan media sosial/streaming 2021–2024) sehingga tidak dilakukan ekstrapolasi buatan.</li>
+                <li>Seluruh data bersifat agregat nasional untuk penduduk berusia 10 tahun ke atas.</li>
+                <li>Verifikasi terbaru selalu dapat dilakukan langsung melalui portal BPS Query Builder.</li>
+              </ul>
+              <a href="https://www.bps.go.id/id/query-builder" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm mt-1">
+                Verifikasi di BPS Query Builder &nearr;
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="filosofi">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Identitas Visual</span>
+              <h1>Filosofi Logo &amp; Batik Megamendung</h1>
+              <p>Memadukan identitas budaya Nusantara dengan kejelasan desain antarmuka data modern.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="art-preview white-frame">
+                <img src="logo.png" alt="Logo Cakrawala Sosio" />
+              </div>
+              <h3>Elemen Logo Cakrawala Sosio</h3>
+              <ul class="meaning-list">
+                <li><strong>Peta Nusantara &amp; Bola Dunia:</strong> Melambangkan cakupan pengamatan sosial budaya Indonesia dari Sabang sampai Merauke dalam perspektif global.</li>
+                <li><strong>Candi Borobudur &amp; Rumah Gadang:</strong> Merepresentasikan kekayaan warisan sejarah, arsitektur, dan keberagaman budaya bangsa.</li>
+                <li><strong>Figur Masyarakat:</strong> Menempatkan manusia dan perilaku sosial sebagai pusat dari setiap angka statistik.</li>
+                <li><strong>Grafik Batang &amp; Panah Naik:</strong> Simbol kemajuan literasi data, analisis yang terukur, dan optimisme masa depan.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="art-preview motif-frame">
+                <img src="motif-megamendung.jpg" alt="Motif Batik Megamendung" />
+              </div>
+              <h3>Motif Batik Megamendung</h3>
+              <ul class="meaning-list">
+                <li><strong>Simbol Keluasan Cakrawala:</strong> Motif awan berlapis khas Cirebon melambangkan pandangan yang luas, selaras dengan nama <em>Cakrawala Sosio</em>.</li>
+                <li><strong>Ketenangan &amp; Kejernihan:</strong> Dalam tradisi batik pesisiran, awan pembawa teduh merepresentasikan kebijaksanaan dalam membaca fenomena sosial.</li>
+                <li><strong>Adaptasi Warna Dinamis:</strong> Melalui teknik penyesuaian warna CSS, motif asli menyatu halus pada mode terang maupun gelap tanpa mengganggu keterbacaan data.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="penyusun">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Pengembang &amp; Sumber</span>
+              <h1>Identitas Penyusun &amp; Referensi Resmi</h1>
+              <p>Informasi akademik penyusun platform Cakrawala Sosio dan rujukan sumber statistik.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card megamendung-corner-card">
+              <div class="author-header">
+                <div class="author-avatar" aria-hidden="true">AD</div>
+                <div>
+                  <h2>Azka Dzikrullah Azhar</h2>
+                  <p class="muted-sm">Penyusun &amp; Pengembang &bull; Cakrawala Sosio</p>
+                </div>
+              </div>
+              <dl class="detail-grid">
+                <div><dt>Nama Lengkap</dt><dd>Azka Dzikrullah Azhar</dd></div>
+                <div><dt>NIM</dt><dd>26101024</dd></div>
+                <div><dt>Program Studi</dt><dd>Informatika</dd></div>
+                <div><dt>Institusi</dt><dd>STTM AR FACHRUDDIN</dd></div>
+                <div><dt>Versi Platform</dt><dd>v2.0 Multi-Dashboard</dd></div>
+              </dl>
+              <div class="mt-1">
+                <p class="muted-sm mb-sm">Teknologi Utama:</p>
+                <div class="pill-group">
+                  <span class="badge-soft">HTML5 Semantik</span>
+                  <span class="badge-soft">CSS3 Grid &amp; Flex</span>
+                  <span class="badge-soft">Vanilla JS ES6</span>
+                  <span class="badge-soft">Chart.js + SVG Fallback</span>
+                  <span class="badge-soft">LocalStorage</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card megamendung-corner-card flex-col-between">
+              <div>
+                <span class="eyebrow">Validasi &amp; Sitasi</span>
+                <h2>Badan Pusat Statistik (BPS RI)</h2>
+                <p class="body-p">
+                  Seluruh nilai persentase indikator sosial budaya yang ditampilkan di platform ini bersumber langsung dari layanan <strong>Query Builder Badan Pusat Statistik Republik Indonesia</strong> untuk cakupan penduduk berumur 10 tahun ke atas periode 2003–2018.
+                </p>
+                <div class="cite-box">
+                  <small>Contoh Sitasi:</small>
+                  <p id="citationPreview">Badan Pusat Statistik (BPS RI). Indikator Sosial Budaya Penduduk Berumur 10 Tahun ke Atas (2003–2018). Diakses melalui Query Builder BPS: https://www.bps.go.id/id/query-builder</p>
+                </div>
+              </div>
+              <div class="btn-row mt-1">
+                <a href="https://www.bps.go.id/id/query-builder" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  Kunjungi BPS Query Builder &nearr;
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" id="copyCitationBtn">Salin Sitasi</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- DASHBOARD 3: PENJELASAN INFOGRAFIS (DASHBOARD STATISTIK)          -->
+      <!-- ================================================================ -->
+      <section class="dashboard-view" id="view-statistik" data-dashboard="statistik">
+        <div class="subview active" data-subview="eksplorasi">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Dashboard Statistik</span>
+              <h1>Eksplorasi Infografis per Tahun</h1>
+              <p>Pilih periode survei (2003–2018) untuk membaca distribusi, peringkat, delta antar-periode, dan narasi penjelasannya.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-jump="laporan/unduhan">Ekspor Data &rarr;</button>
+          </div>
+
+          <div class="card infographic-panel">
+            <div class="year-selector-row">
+              <div class="year-selector" role="tablist" aria-label="Pilih Tahun Survei">
+                <button type="button" class="year-btn" data-year="2003" role="tab" aria-selected="false">2003</button>
+                <button type="button" class="year-btn" data-year="2006" role="tab" aria-selected="false">2006</button>
+                <button type="button" class="year-btn" data-year="2009" role="tab" aria-selected="false">2009</button>
+                <button type="button" class="year-btn" data-year="2012" role="tab" aria-selected="false">2012</button>
+                <button type="button" class="year-btn" data-year="2015" role="tab" aria-selected="false">2015</button>
+                <button type="button" class="year-btn active" data-year="2018" role="tab" aria-selected="true">2018</button>
+              </div>
+              <span class="muted-sm" id="yearDeltaNote">Dibandingkan periode 2015</span>
+            </div>
+
+            <div class="infographic-body">
+              <div class="bars-column" id="yearBarsContainer"></div>
+              <div class="insight-box megamendung-corner-soft">
+                <div class="insight-top-row">
+                  <span class="insight-year-badge" id="activeYearLabel">Tahun 2018</span>
+                  <span class="badge-soft" id="activeYearAvg">Rata-rata 4 Indikator: 38,0%</span>
+                </div>
+                <h3 id="insightTitle">Dominasi Televisi &amp; Kebangkitan Olahraga</h3>
+                <p id="insightText"></p>
+                <div class="insight-highlights">
+                  <div class="hl-item">
+                    <span>Tertinggi</span>
+                    <strong id="yearMaxStat">-</strong>
+                  </div>
+                  <div class="hl-item">
+                    <span>Terendah</span>
+                    <strong id="yearMinStat">-</strong>
+                  </div>
+                  <div class="hl-item">
+                    <span>Rentang Sebaran</span>
+                    <strong id="yearRangeStat">-</strong>
+                  </div>
+                  <div class="hl-item">
+                    <span>Perubahan Terbesar</span>
+                    <strong id="yearSwingStat">-</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2-uneven mt-12">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Tren Multitahun (2003–2018)</h3>
+                  <p class="muted-sm">Klik indikator di bawah untuk menampilkan/menyembunyikan garis.</p>
+                </div>
+                <span class="badge-soft">Line Chart</span>
+              </div>
+              <div class="series-toggles" id="overviewSeriesToggles"></div>
+              <div class="chart-canvas-wrap">
+                <canvas id="statOverviewLineChart" aria-label="Grafik tren multitahun indikator sosial budaya" role="img"></canvas>
+                <div class="svg-fallback" id="fallbackOverviewLine"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Profil Tahun <span id="polarYearTitle">2018</span></h3>
+                  <p class="muted-sm">Proporsi relatif keempat indikator.</p>
+                </div>
+                <span class="badge-soft">Radar</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="statPolarChart" aria-label="Grafik radar komposisi tahun aktif" role="img"></canvas>
+                <div class="svg-fallback" id="fallbackPolar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="komparasi">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Analisis Komparatif</span>
+              <h1>Perbandingan Bebas Antar Dua Tahun</h1>
+              <p>Pilih dua tahun survei untuk melihat perubahan poin persentase maupun persen relatif secara otomatis.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="compare-controls">
+              <div class="control-group">
+                <label for="compareYearA">Tahun Awal</label>
+                <select id="compareYearA" class="input-select"></select>
+              </div>
+              <div class="control-group">
+                <label for="compareYearB">Tahun Pembanding</label>
+                <select id="compareYearB" class="input-select"></select>
+              </div>
+              <div class="preset-group">
+                <span class="muted-sm">Preset Cepat:</span>
+                <button type="button" class="pill-btn" data-preset="2003-2018">2003 vs 2018</button>
+                <button type="button" class="pill-btn" data-preset="2003-2015">2003 vs 2015</button>
+                <button type="button" class="pill-btn" data-preset="2015-2018">2015 vs 2018</button>
+              </div>
+            </div>
+
+            <div id="compareSummaryBanner" class="compare-summary-banner"></div>
+
+            <div class="table-scroll mt-1">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Indikator</th>
+                    <th id="cmpHeadA">2003</th>
+                    <th id="cmpHeadB">2018</th>
+                    <th>Selisih (poin %)</th>
+                    <th>Perubahan Relatif</th>
+                    <th>Arah Tren</th>
+                  </tr>
+                </thead>
+                <tbody id="compareTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <div class="card">
+              <div class="card-head">
+                <h3 id="cmpBarChartTitle">Grafik Batang: 2003 vs 2018</h3>
+                <span class="badge-soft">Grouped Bar</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="compareBarChart" aria-label="Grafik perbandingan dua tahun" role="img"></canvas>
+                <div class="svg-fallback" id="fallbackCompareBar"></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 id="cmpDeltaChartTitle">Pergeseran Poin (2003 &rarr; 2018)</h3>
+                <span class="badge-soft">Delta Shift</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="deltaBarChart" aria-label="Grafik pergeseran poin antar dua tahun" role="img"></canvas>
+                <div class="svg-fallback" id="fallbackDeltaBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="grafik">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Visualisasi Lengkap</span>
+              <h1>Koleksi Grafik Statistik</h1>
+              <p>Eksplorasi kurva tren, rata-rata periode, dan distribusi antar indikator dalam satu halaman analitik.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Tren Multitahun Interaktif (Filter Indikator)</h3>
+                <p class="muted-sm">Centang atau hapus centang untuk memfokuskan seri tertentu.</p>
+              </div>
+              <span class="badge-soft">Interactive Line</span>
+            </div>
+            <div class="series-toggles" id="gallerySeriesToggles"></div>
+            <div class="chart-canvas-wrap chart-tall">
+              <canvas id="galleryTrendChart" aria-label="Grafik garis lengkap 2003 hingga 2018" role="img"></canvas>
+              <div class="svg-fallback" id="fallbackGalleryLine"></div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <div class="card">
+              <div class="card-head">
+                <h3>Rata-rata Periode 2003–2018 (%)</h3>
+                <span class="badge-soft">Mean Bar</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="meanBarChart" aria-label="Grafik rata-rata keempat indikator 2003 hingga 2018" role="img"></canvas>
+                <div class="svg-fallback" id="fallbackMeanBar"></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Perubahan per 3 Tahun (Delta Antar-Survei)</h3>
+                <span class="badge-soft">Period Shift</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="periodDeltaChart" aria-label="Grafik perubahan antar periode tiga tahunan" role="img"></canvas>
+                <div class="svg-fallback" id="fallbackPeriodDelta"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="penjelasan">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Literasi Infografis</span>
+              <h1>Penjelasan Mendalam per Indikator</h1>
+              <p>Bedah arti statistik, pola tren, titik balik, dan konteks sosial budaya untuk masing-masing indikator BPS.</p>
+            </div>
+          </div>
+
+          <div class="indicator-tabs" id="explainerTabs" role="tablist" aria-label="Pilih Indikator"></div>
+          <div id="explainerContent"></div>
+        </div>
+
+        <div class="subview" data-subview="kalkulator">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Alat Bantu Analisis</span>
+              <h1>Kalkulator Perubahan &amp; Selisih Indikator</h1>
+              <p>Uji angka BPS secara langsung untuk memahami perbedaan antara <em>poin persentase</em> dan <em>persentase relatif</em>.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>1. Hitung Perubahan Satu Indikator</h3>
+              <p class="muted-sm mb-1">Mengukur perubahan absolut (poin %) dan perubahan relatif (%) antar dua tahun.</p>
+              <div class="form-stack">
+                <div class="control-group">
+                  <label for="calcInd">Pilih Indikator</label>
+                  <select id="calcInd" class="input-select"></select>
+                </div>
+                <div class="grid-2-tight">
+                  <div class="control-group">
+                    <label for="calcYearFrom">Dari Tahun</label>
+                    <select id="calcYearFrom" class="input-select"></select>
+                  </div>
+                  <div class="control-group">
+                    <label for="calcYearTo">Ke Tahun</label>
+                    <select id="calcYearTo" class="input-select"></select>
+                  </div>
+                </div>
+                <div class="calc-result-box" id="calcGrowthResult"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>2. Bandingkan Gap Dua Indikator</h3>
+              <p class="muted-sm mb-1">Mengukur jarak (selisih) dua indikator pada tahun yang sama.</p>
+              <div class="form-stack">
+                <div class="control-group">
+                  <label for="gapYear">Pilih Tahun</label>
+                  <select id="gapYear" class="input-select"></select>
+                </div>
+                <div class="grid-2-tight">
+                  <div class="control-group">
+                    <label for="gapIndA">Indikator A</label>
+                    <select id="gapIndA" class="input-select"></select>
+                  </div>
+                  <div class="control-group">
+                    <label for="gapIndB">Indikator B</label>
+                    <select id="gapIndB" class="input-select"></select>
+                  </div>
+                </div>
+                <div class="calc-result-box" id="calcGapResult"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- DASHBOARD 4: LAPORAN & UNDUHAN                                    -->
+      <!-- ================================================================ -->
+      <section class="dashboard-view" id="view-laporan" data-dashboard="laporan">
+        <div class="subview active" data-subview="tabel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Dataset BPS 2003–2018</span>
+              <h1>Tabel Dataset Lengkap &amp; Eksplorasi</h1>
+              <p>Cari indikator, urutkan kolom, atau ganti mode tampilan nilai (persentase, delta terhadap 2003, atau perubahan tiap periode).</p>
+            </div>
+            <div class="btn-row-tight">
+              <button type="button" class="btn btn-primary btn-sm" id="quickCsvBtn">Unduh CSV</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="quickPrintBtn">Cetak PDF</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-toolbar">
+              <div class="search-inline">
+                <input type="search" id="tableSearchInput" class="input-text" placeholder="Cari indikator (mis. Radio, Olahraga)..." aria-label="Cari indikator dalam tabel" />
+              </div>
+              <div class="mode-switch" role="group" aria-label="Mode tampilan tabel">
+                <button type="button" class="mode-btn active" data-table-mode="raw">Nilai (%)</button>
+                <button type="button" class="mode-btn" data-table-mode="vs2003">Selisih vs 2003</button>
+                <button type="button" class="mode-btn" data-table-mode="yoy">Delta 3 Tahunan</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table sortable-table" id="fullDataTable">
+                <thead id="fullDataTableHead"></thead>
+                <tbody id="fullDataTableBody"></tbody>
+                <tfoot id="fullDataTableFoot"></tfoot>
+              </table>
+            </div>
+            <p class="table-note">
+              Klik judul kolom untuk mengurutkan. Satuan: Persen (%). Sumber resmi:
+              <a href="https://www.bps.go.id/id/query-builder" target="_blank" rel="noopener noreferrer">Badan Pusat Statistik (BPS RI) &nearr;</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="unduhan">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Ekspor Multi-Format</span>
+              <h1>Pusat Unduhan Laporan &amp; Dataset</h1>
+              <p>Seluruh file dibuat langsung dari dataset aktif di browser tanpa perlu koneksi ke server eksternal.</p>
+            </div>
+          </div>
+
+          <div class="download-grid">
+            <article class="card download-card">
+              <div class="dl-format csv">CSV</div>
+              <h3>Dataset Lengkap (Excel-Ready)</h3>
+              <p>Seluruh 4 indikator periode 2003–2018 lengkap dengan rata-rata, median, dan perubahan poin (encoding UTF-8 BOM).</p>
+              <button type="button" class="btn btn-primary btn-sm" id="dlFullCsvBtn">Unduh CSV Lengkap</button>
+            </article>
+
+            <article class="card download-card">
+              <div class="dl-format json">JSON</div>
+              <h3>Dataset + Metadata Terstruktur</h3>
+              <p>Format ideal untuk pengembang, tugas pemrograman web, atau impor analisis Python/R lengkap dengan statistik deskriptif.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="dlFullJsonBtn">Unduh JSON Lengkap</button>
+            </article>
+
+            <article class="card download-card">
+              <div class="dl-format txt">TXT</div>
+              <h3>Laporan Ringkas Teks</h3>
+              <p>Ringkasan eksekutif, angka tiap tahun, temuan utama, metodologi, dan sitasi resmi BPS dalam format teks bersih.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="dlSummaryTxtBtn">Unduh Laporan TXT</button>
+            </article>
+
+            <article class="card download-card">
+              <div class="dl-format pdf">PDF</div>
+              <h3>Cetak / Simpan Laporan PDF</h3>
+              <p>Membuka dialog cetak browser dengan tata letak bersih khusus laporan resmi Cakrawala Sosio.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="dlPrintPdfBtn">Cetak / Simpan PDF</button>
+            </article>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <article class="card">
+              <h3>Unduh CSV per Indikator</h3>
+              <p class="muted-sm mb-1">Ambil data seri waktu (2003–2018) untuk satu indikator spesifik.</p>
+              <div class="indicator-dl-list" id="perIndicatorDownloadList"></div>
+            </article>
+
+            <article class="card">
+              <h3>Unduh Snapshot per Tahun</h3>
+              <p class="muted-sm mb-1">Pilih satu tahun survei untuk mengekspor komposisi 4 indikator pada tahun tersebut.</p>
+              <div class="form-stack">
+                <div class="control-group">
+                  <label for="dlYearSelect">Pilih Tahun</label>
+                  <select id="dlYearSelect" class="input-select"></select>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="dlSingleYearCsvBtn">Unduh Snapshot CSV</button>
+              </div>
+              <div class="divider-h"></div>
+              <p class="muted-sm">Semua unduhan tercatat otomatis di menu <strong>Riwayat Unduhan</strong>.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="pratinjau">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Dokumen Siap Cetak</span>
+              <h1>Pratinjau Laporan Eksekutif</h1>
+              <p>Ringkasan laporan terpadu Cakrawala Sosio yang siap disalin atau dicetak menjadi PDF.</p>
+            </div>
+            <div class="btn-row-tight">
+              <button type="button" class="btn btn-secondary btn-sm" id="copyReportTextBtn">Salin Ringkasan</button>
+              <button type="button" class="btn btn-primary btn-sm" id="printReportBtn">Cetak / Simpan PDF</button>
+            </div>
+          </div>
+
+          <article class="card report-paper" id="printableReportPaper">
+            <div class="report-paper-head">
+              <div>
+                <span class="eyebrow">Laporan Resmi Platform</span>
+                <h2>Dinamika Indikator Sosial Budaya Penduduk Indonesia (2003–2018)</h2>
+                <p class="muted-sm">Cakrawala Sosio &bull; Penyusun: Azka Dzikrullah Azhar (NIM 26101024, Informatika STTM AR FACHRUDDIN)</p>
+              </div>
+              <span class="badge-soft">Edisi Arsip 2003–2018</span>
+            </div>
+
+            <div class="report-section">
+              <h3>1. Ringkasan Eksekutif</h3>
+              <p>
+                Berdasarkan data Badan Pusat Statistik (BPS RI) pada enam periode survei (2003, 2006, 2009, 2012, 2015, dan 2018), lanskap kebiasaan media dan gaya hidup penduduk usia 10 tahun ke atas menunjukkan divergensi yang kuat. Menonton televisi tetap mendominasi dan meningkat dari 85% menjadi 93% (+8 poin), sementara aktivitas olahraga pulih dari titik terendah 22% (2009) menjadi 31% (2018, +6 poin dibanding 2003). Sebaliknya, media audio dan cetak mengalami kontraksi tajam: mendengar radio turun dari 50% menjadi 13% (-37 poin; -74,0% relatif), sedangkan membaca surat kabar/majalah turun dari 24% menjadi 15% (-9 poin; -37,5% relatif).
+              </p>
+            </div>
+
+            <div class="report-section">
+              <h3>2. Ringkasan Statistik Deskriptif</h3>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Indikator</th>
+                      <th>2003</th>
+                      <th>2006</th>
+                      <th>2009</th>
+                      <th>2012</th>
+                      <th>2015</th>
+                      <th>2018</th>
+                      <th>Rata-rata</th>
+                      <th>Delta</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportPreviewTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="report-section">
+              <h3>3. Rekomendasi Pembacaan &amp; Tindak Lanjut</h3>
+              <ul class="check-list">
+                <li><strong>Literasi Digital &amp; Media:</strong> Penurunan radio dan surat kabar/majalah menegaskan pentingnya pengamatan lanjutan pada indikator akses internet dan media digital untuk periode pasca-2018.</li>
+                <li><strong>Kesehatan Masyarakat:</strong> Kenaikan konsisten olahraga sejak 2009 (22% &rarr; 31%) menjadi sinyal positif yang perlu dijaga melalui ruang publik dan kampanye kebugaran.</li>
+                <li><strong>Verifikasi Berkala:</strong> Bandingkan temuan ini dengan rilis terbaru BPS Query Builder saat melakukan riset lanjutan.</li>
+              </ul>
+            </div>
+
+            <div class="report-section report-footer-note">
+              <p><strong>Sumber Data:</strong> Badan Pusat Statistik Republik Indonesia (BPS RI) — Query Builder (https://www.bps.go.id/id/query-builder). Dicetak/disusun dari platform Cakrawala Sosio.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="subview" data-subview="metadata">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Kamus Data</span>
+              <h1>Arsip Periode &amp; Metadata BPS</h1>
+              <p>Dokumentasi teknis setiap variabel agar data mudah diverifikasi ulang dan dipakai dalam penulisan ilmiah.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Spesifikasi Variabel Dataset</h3>
+            <div class="table-scroll mt-1">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Lengkap Indikator BPS</th>
+                    <th>Kode Internal</th>
+                    <th>Satuan</th>
+                    <th>Frekuensi</th>
+                    <th>Rentang</th>
+                    <th>Min &ndash; Max</th>
+                  </tr>
+                </thead>
+                <tbody id="metadataTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="archive-grid mt-12" id="archiveCardsGrid"></div>
+        </div>
+
+        <div class="subview" data-subview="riwayat">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Log Aktivitas Lokal</span>
+              <h1>Riwayat Unduhan Anda</h1>
+              <p>Catatan file CSV, JSON, TXT, atau cetak PDF yang Anda lakukan di perangkat ini (tersimpan di browser).</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="clearDownloadHistoryBtn">Hapus Riwayat</button>
+          </div>
+          <div class="card" id="downloadHistoryContainer"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- DASHBOARD 5: KONTAK & BANTUAN (MENDUKUNG GUEST)                   -->
+      <!-- ================================================================ -->
+      <section class="dashboard-view" id="view-kontak" data-dashboard="kontak">
+        <div class="subview active" data-subview="kirim">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Layanan Pertanyaan &amp; Masukan</span>
+              <h1>Kontak &amp; Bantuan (Tersedia Mode Guest)</h1>
+              <p>Punya pertanyaan seputar data BPS, laporan kendala, atau saran fitur? Kirim langsung sebagai <strong>Guest (Tamu)</strong> tanpa perlu membuat akun.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-jump="kontak/tiket">Lihat Daftar Tiket &rarr;</button>
+          </div>
+
+          <div class="grid-2-uneven">
+            <div class="card">
+              <div class="sender-mode-bar" role="tablist" aria-label="Pilih Mode Pengirim">
+                <button type="button" class="sender-mode-btn active" id="modeGuestBtn" role="tab" aria-selected="true" data-sender-mode="guest">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Kirim sebagai Guest (Tamu)
+                </button>
+                <button type="button" class="sender-mode-btn" id="modeMemberBtn" role="tab" aria-selected="false" data-sender-mode="identified">
+                  Sertakan Identitas Lengkap
+                </button>
+              </div>
+
+              <div class="guest-info-banner" id="senderModeHint">
+                <strong>Mode Guest aktif:</strong> Anda tidak perlu login. Nama panggilan dan email bersifat <em>opsional</em> — sistem otomatis menerbitkan ID tiket <code>CS-GUEST-XXXX</code>.
+              </div>
+
+              <form id="feedbackForm" novalidate class="form-stack mt-1">
+                <div class="grid-2-tight">
+                  <div class="control-group">
+                    <label for="fbName" id="fbNameLabel">Nama Panggilan (Opsional)</label>
+                    <input type="text" id="fbName" class="input-text" placeholder="Kosongkan untuk Anonim (Guest)" maxlength="80" />
+                  </div>
+                  <div class="control-group">
+                    <label for="fbEmail" id="fbEmailLabel">Email Balasan (Opsional)</label>
+                    <input type="email" id="fbEmail" class="input-text" placeholder="nama@contoh.com (opsional)" maxlength="120" />
+                  </div>
+                </div>
+
+                <div class="control-group hidden" id="fbOrgGroup">
+                  <label for="fbOrg">Instansi / Kampus / Komunitas (Opsional)</label>
+                  <input type="text" id="fbOrg" class="input-text" placeholder="Mis. STTM AR FACHRUDDIN / Umum" maxlength="100" />
+                </div>
+
+                <div class="grid-2-tight">
+                  <div class="control-group">
+                    <label for="fbCategory">Kategori <span class="req">*</span></label>
+                    <select id="fbCategory" class="input-select" required>
+                      <option value="Pertanyaan Data">Pertanyaan Data &amp; Statistik</option>
+                      <option value="Masukan & Saran">Masukan &amp; Saran Fitur</option>
+                      <option value="Laporan Kendala">Laporan Kendala / Bug</option>
+                      <option value="Kolaborasi">Kolaborasi &amp; Akademik</option>
+                      <option value="Umum">Pertanyaan Umum</option>
+                    </select>
+                  </div>
+                  <div class="control-group">
+                    <label for="fbPriority">Prioritas</label>
+                    <select id="fbPriority" class="input-select">
+                      <option value="Normal">Normal</option>
+                      <option value="Tinggi">Penting / Segera</option>
+                      <option value="Rendah">Masukan Santai</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="fbSubject">Judul / Subjek <span class="req">*</span></label>
+                  <input type="text" id="fbSubject" class="input-text" placeholder="Ringkas topik pertanyaan atau masukan Anda..." maxlength="120" required />
+                </div>
+
+                <div class="control-group">
+                  <label for="fbMessage">Isi Pertanyaan / Masukan <span class="req">*</span></label>
+                  <textarea id="fbMessage" class="input-textarea" rows="5" placeholder="Tuliskan pertanyaan, saran tampilan, perbaikan data, atau kritik membangun..." maxlength="1000" required></textarea>
+                  <div class="field-meta">
+                    <span id="fbFormError" class="form-error" role="alert"></span>
+                    <span class="char-counter" id="fbCharCounter">0 / 1000</span>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="label-text">Penilaian Pengalaman Platform (Opsional)</span>
+                  <div class="rating-row" id="ratingStars" role="group" aria-label="Beri rating 1 sampai 5 bintang">
+                    <button type="button" class="star-btn" data-rating="1" aria-label="1 bintang">&#9733;</button>
+                    <button type="button" class="star-btn" data-rating="2" aria-label="2 bintang">&#9733;</button>
+                    <button type="button" class="star-btn" data-rating="3" aria-label="3 bintang">&#9733;</button>
+                    <button type="button" class="star-btn" data-rating="4" aria-label="4 bintang">&#9733;</button>
+                    <button type="button" class="star-btn" data-rating="5" aria-label="5 bintang">&#9733;</button>
+                    <span class="rating-label" id="ratingLabel">Belum dinilai</span>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary" id="fbSubmitBtn">Kirim sebagai Guest</button>
+                  <button type="button" class="btn btn-secondary" id="copyDraftBtn">Salin Teks Pesan</button>
+                  <button type="reset" class="btn btn-outline">Reset</button>
+                </div>
+
+                <p class="privacy-note">
+                  <strong>Catatan Teknis:</strong> Karena Cakrawala Sosio berjalan sebagai aplikasi web statis (client-side), tiket dan masukan disimpan secara lokal di browser Anda (<code>localStorage</code>) untuk simulasi layanan dan dapat diekspor ke CSV/JSON dari menu <em>Daftar Tiket</em>.
+                </p>
+              </form>
+            </div>
+
+            <div class="side-stack">
+              <article class="card megamendung-corner-soft" id="latestTicketCard">
+                <span class="eyebrow">Status Pengiriman</span>
+                <h3>Ringkasan Tiket Terakhir</h3>
+                <div id="latestTicketBody" class="mt-sm">
+                  <p class="muted-sm">Belum ada pertanyaan atau masukan yang dikirim pada sesi ini. Coba kirim melalui formulir di samping sebagai <strong>Guest</strong>.</p>
+                </div>
+              </article>
+
+              <article class="card">
+                <h3>Pertanyaan Populer</h3>
+                <ul class="quick-faq-list">
+                  <li><button type="button" data-jump="kontak/faq">Apakah wajib membuat akun untuk mengirim saran?</button></li>
+                  <li><button type="button" data-jump="kontak/faq">Mengapa data berhenti di tahun 2018?</button></li>
+                  <li><button type="button" data-jump="kontak/faq">Bagaimana cara mencetak laporan menjadi PDF?</button></li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="tiket">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Riwayat Layanan</span>
+              <h1>Daftar Pertanyaan, Masukan &amp; Tiket</h1>
+              <p>Pantau seluruh kiriman dari mode Guest maupun identitas lengkap yang tersimpan pada browser ini.</p>
+            </div>
+            <div class="btn-row-tight">
+              <button type="button" class="btn btn-secondary btn-sm" id="exportTicketsCsvBtn">Ekspor CSV</button>
+              <button type="button" class="btn btn-outline btn-sm" id="clearTicketsBtn">Hapus Semua</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-toolbar">
+              <input type="search" id="ticketSearchInput" class="input-text" placeholder="Cari kode tiket, subjek, atau isi..." aria-label="Cari tiket" />
+              <div class="filter-pills">
+                <button type="button" class="pill-btn active" data-ticket-filter="all">Semua</button>
+                <button type="button" class="pill-btn" data-ticket-filter="guest">Guest</button>
+                <button type="button" class="pill-btn" data-ticket-filter="identified">Teridentifikasi</button>
+              </div>
+            </div>
+            <div id="ticketListContainer" class="ticket-list mt-1"></div>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="faq">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Tanya Jawab</span>
+              <h1>Pusat Bantuan &amp; FAQ</h1>
+              <p>Temukan jawaban cepat mengenai penggunaan dashboard, metodologi BPS, unduhan, dan mode Guest.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-toolbar">
+              <input type="search" id="faqSearchInput" class="input-text" placeholder="Cari pertanyaan (mis. PDF, Guest, radio)..." aria-label="Cari FAQ" />
+              <div class="filter-pills" id="faqCategoryPills">
+                <button type="button" class="pill-btn active" data-faq-cat="Semua">Semua</button>
+                <button type="button" class="pill-btn" data-faq-cat="Mode Guest">Mode Guest</button>
+                <button type="button" class="pill-btn" data-faq-cat="Data & BPS">Data &amp; BPS</button>
+                <button type="button" class="pill-btn" data-faq-cat="Statistik">Statistik</button>
+                <button type="button" class="pill-btn" data-faq-cat="Unduhan">Unduhan</button>
+              </div>
+            </div>
+            <div id="faqAccordionContainer" class="accordion-list mt-1"></div>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="panduan">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Mulai Cepat</span>
+              <h1>Panduan Penggunaan &amp; Pintasan Keyboard</h1>
+              <p>Cara memaksimalkan seluruh fitur multi-dashboard Cakrawala Sosio.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Langkah Menggunakan 5 Dashboard</h3>
+              <ol class="numbered-list">
+                <li><strong>Beranda:</strong> Lihat KPI utama 2018, sparkline, perbandingan cepat, dan linimasa periode.</li>
+                <li><strong>Profil Platform:</strong> Pahami visi, metodologi data, filosofi logo/Batik Megamendung, dan identitas penyusun.</li>
+                <li><strong>Infografis &amp; Statistik:</strong> Ganti tahun 2003–2018, bandingkan dua tahun bebas, filter grafik, baca penjelasan indikator, atau pakai kalkulator.</li>
+                <li><strong>Laporan &amp; Unduhan:</strong> Cari/urutkan tabel data, ekspor CSV/JSON/TXT, cetak laporan PDF, dan cek riwayat unduhan.</li>
+                <li><strong>Kontak &amp; Bantuan:</strong> Kirim pertanyaan atau masukan sebagai <strong>Guest</strong> maupun identitas lengkap, lalu cek daftar tiket &amp; FAQ.</li>
+              </ol>
+            </article>
+
+            <article class="card">
+              <h3>Pintasan Keyboard</h3>
+              <dl class="shortcut-list">
+                <div><dt><kbd>1</kbd> &ndash; <kbd>5</kbd></dt><dd>Berpindah cepat antara 5 dashboard utama</dd></div>
+                <div><dt><kbd>/</kbd></dt><dd>Buka pencarian cepat global (indikator, menu, FAQ)</dd></div>
+                <div><dt><kbd>T</kbd></dt><dd>Beralih mode Terang / Gelap</dd></div>
+                <div><dt><kbd>Esc</kbd></dt><dd>Menutup modal pencarian atau menu mobile</dd></div>
+              </dl>
+              <p class="muted-sm mt-1">Pintasan otomatis nonaktif saat Anda sedang mengetik di dalam kolom input atau formulir.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="subview" data-subview="info">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Saluran Resmi</span>
+              <h1>Informasi Kontak &amp; Penyusun</h1>
+              <p>Rincian pengelola platform Cakrawala Sosio dan sumber data resmi.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card megamendung-corner-card">
+              <h3>Pengelola Platform</h3>
+              <dl class="detail-grid mt-1">
+                <div><dt>Platform</dt><dd>Cakrawala Sosio</dd></div>
+                <div><dt>Penyusun</dt><dd>Azka Dzikrullah Azhar</dd></div>
+                <div><dt>NIM</dt><dd>26101024</dd></div>
+                <div><dt>Program Studi</dt><dd>Informatika</dd></div>
+                <div><dt>Institusi</dt><dd>STTM AR FACHRUDDIN</dd></div>
+                <div><dt>Akses Layanan</dt><dd>Pengguna &amp; Guest (Tanpa Login)</dd></div>
+              </dl>
+              <div class="btn-row mt-1">
+                <button type="button" class="btn btn-primary btn-sm" data-jump="kontak/kirim">Buka Formulir Guest</button>
+              </div>
+            </article>
+
+            <article class="card megamendung-corner-card">
+              <h3>Rujukan &amp; Klarifikasi Data Resmi</h3>
+              <p class="body-p">
+                Untuk pertanyaan resmi terkait metodologi survei nasional, permintaan data mikro, atau seri indikator setelah 2018, silakan merujuk langsung ke layanan resmi <strong>Badan Pusat Statistik (BPS RI)</strong>.
+              </p>
+              <div class="cite-box">
+                <small>Portal Resmi BPS:</small>
+                <p>https://www.bps.go.id/id/query-builder</p>
+              </div>
+              <div class="btn-row mt-1">
+                <a href="https://www.bps.go.id/id/query-builder" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  Buka Website BPS RI &nearr;
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Ringkas di Dalam Workspace -->
+      <footer class="workspace-footer">
+        <div class="wf-left">
+          <img src="logo.png" alt="Logo Cakrawala Sosio" class="wf-logo" />
+          <div>
+            <strong>Cakrawala Sosio</strong>
+            <p>&copy; 2026 &bull; Disusun oleh Azka Dzikrullah Azhar (26101024) &mdash; Informatika STTM AR FACHRUDDIN.</p>
+          </div>
+        </div>
+        <div class="wf-links">
+          <button type="button" data-jump="profil/tentang">Profil</button>
+          <button type="button" data-jump="statistik/eksplorasi">Statistik</button>
+          <button type="button" data-jump="laporan/unduhan">Unduhan</button>
+          <button type="button" data-jump="kontak/kirim">Kontak (Guest)</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================= MODAL PENCARIAN CEPAT GLOBAL ================= -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle" aria-hidden="true" hidden>
+    <div class="modal-box" role="document">
+      <div class="modal-head">
+        <h2 id="searchModalTitle">Pencarian Cepat Cakrawala Sosio</h2>
+        <button type="button" class="icon-btn modal-close-btn" id="closeSearchBtn" aria-label="Tutup pencarian">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <input type="search" id="globalSearchInput" class="input-text" placeholder="Ketik menu, indikator, tahun (mis. 2015), unduhan, atau guest..." autocomplete="off" />
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFIKASI ================= -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
